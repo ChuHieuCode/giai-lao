@@ -1,0 +1,21 @@
+/* Nối Điểm — bàn chơi */
+.fl-wrap { position: relative; border-radius: 16px; border: 2px solid #343a50; overflow: hidden; background: #14161f; touch-action: none; box-shadow: 0 10px 28px -14px rgba(0, 0, 0, .8); cursor: pointer; }
+.fl-svg { display: block; touch-action: none; }
+.fl-cell { fill: #232736; }
+.fl-ln { fill: none; stroke-width: .38; stroke-linecap: round; stroke-linejoin: round; }
+.fl-gl { fill: none; stroke-width: .8; stroke-linecap: round; stroke-linejoin: round; opacity: 0; pointer-events: none; }
+.fl-ep { transition: transform .15s; transform-box: fill-box; transform-origin: center; }
+.fl-ep.on { animation: flBeat .5s ease; }
+.fl-head { opacity: .35; pointer-events: none; }
+.fl-ln.draw { stroke-dasharray: 1 1; animation: flDraw .55s ease-out both; }
+.fl-ln.pulse { animation: flPulse .5s ease; }
+.fl-gl.pulse { animation: flGlow .7s ease; }
+.fl-gl.win { animation: flGlow .9s ease both; }
+.fl-ln.win { animation: flWin .9s ease both; }
+.fl-cell.err { fill: #5a2a35; }
+@keyframes flDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes flPulse { 40% { stroke-width: .5; } }
+@keyframes flGlow { 0% { opacity: 0; } 35% { opacity: .45; } 100% { opacity: 0; } }
+@keyframes flWin { 40% { stroke-width: .56; filter: brightness(1.3); } }
+@keyframes flBeat { 40% { transform: scale(1.25); } }
+.fl-ex { display: block; margin: 8px auto; }

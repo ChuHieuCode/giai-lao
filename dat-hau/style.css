@@ -1,0 +1,57 @@
+/* Đặt Hậu — bàn chơi */
+.qb {
+  --c: 40px; --edge: 3px; --ink: #11131b;
+  position: relative; display: grid; touch-action: none; user-select: none; -webkit-user-select: none;
+  border: var(--edge) solid var(--ink); border-radius: 14px; overflow: hidden;
+  background: var(--ink); box-shadow: 0 10px 28px -12px rgba(0, 0, 0, .7), 0 0 0 1px #3a4058;
+  animation: qbIn .28s cubic-bezier(.2, .8, .3, 1);
+}
+@keyframes qbIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+.qc {
+  position: relative; width: var(--c); height: var(--c); display: grid; place-items: center;
+  border: 0 solid var(--ink); border-right-width: 1px; border-bottom-width: 1px;
+  background: var(--bg); color: #fff;
+  transition: filter .1s;
+}
+.qc.sr { border-right-color: rgba(10, 12, 20, .45); }
+.qc.sb { border-bottom-color: rgba(10, 12, 20, .45); }
+.qc.dr { border-right-width: 3px; border-right-color: var(--ink); }
+.qc.db { border-bottom-width: 3px; border-bottom-color: var(--ink); }
+.qc.er { border-right-width: 0; }
+.qc.eb { border-bottom-width: 0; }
+.qc.press { filter: brightness(1.25); }
+.qc::after { content: ""; position: absolute; inset: 0; background: rgba(255, 107, 122, 0); transition: background .18s; pointer-events: none; }
+.qc.tint::after { background: rgba(255, 107, 122, .34); }
+.qc.hl::after { background: rgba(255, 255, 255, .22); animation: hlp .5s ease-in-out infinite alternate; }
+@keyframes hlp { to { background: rgba(255, 255, 255, .06); } }
+.qc.flash::after { background: rgba(255, 70, 90, .62); animation: flashp .22s ease-in-out infinite alternate; }
+@keyframes flashp { to { background: rgba(255, 70, 90, .2); } }
+
+.mk { position: relative; z-index: 1; width: 100%; height: 100%; display: grid; place-items: center; pointer-events: none; }
+.mk.x::before, .mk.x::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 34%; height: calc(var(--c) * .085); min-height: 2px;
+  background: rgba(255, 255, 255, .62); border-radius: 3px; transform: translate(-50%, -50%) rotate(45deg);
+  animation: xin .12s ease-out;
+}
+.mk.x::after { transform: translate(-50%, -50%) rotate(-45deg); }
+@keyframes xin { from { opacity: 0; scale: .4; } }
+.mk.q svg { width: 70%; height: 70%; color: #fff4d6; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .55)) drop-shadow(0 0 3px rgba(0, 0, 0, .35)); animation: qin .22s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes qin { from { transform: scale(.2); opacity: 0; } }
+.qc.bad .mk.q svg { color: #ff6b7a; animation: qshake .4s; }
+.qc.bad { z-index: 2; }
+@keyframes qshake { 20% { transform: translateX(-12%); } 45% { transform: translateX(11%); } 70% { transform: translateX(-7%); } 90% { transform: translateX(4%); } }
+.qc.pulse .mk.q svg { animation: qpulse .5s ease-in-out 3; }
+@keyframes qpulse { 50% { transform: scale(1.35); } }
+.qc.win .mk.q svg { animation: qwin .6s cubic-bezier(.3, 1.4, .5, 1); animation-delay: var(--d, 0s); color: #ffd166; }
+@keyframes qwin { 0% { transform: scale(1); } 40% { transform: scale(1.5) translateY(-12%); } 100% { transform: scale(1); } }
+.qb.locked { pointer-events: none; }
+
+/* Luật chơi (hộp thoại) */
+.q-rules { display: flex; flex-direction: column; gap: 10px; }
+.q-rule { display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: center; color: #c9cee0; font-size: 14.5px; line-height: 1.45; }
+.q-mini { display: grid; grid-template-columns: repeat(3, 1fr); width: 52px; height: 52px; border-radius: 9px; overflow: hidden; border: 2px solid #11131b; background: #11131b; gap: 1px; }
+.q-mini i { display: grid; place-items: center; font-style: normal; font-size: 13px; color: #fff4d6; line-height: 1; }
+.q-mini i.q { font-size: 15px; }
+.q-mini i.b { color: #ff6b7a; }
+.q-mini i.t { background-image: linear-gradient(rgba(255, 107, 122, .3), rgba(255, 107, 122, .3)); }
+.q-mini i.xx { color: rgba(255, 255, 255, .6); }

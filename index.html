@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#14161f">
+  <meta name="description" content="Giải Lao — 4 game giải đố cho giờ nghỉ thay vì lướt mạng xã hội. Không quảng cáo, chơi offline.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Giải Lao — Giải đố cho giờ nghỉ</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="shared/base.css">
+  <link rel="stylesheet" href="hub.css">
+</head>
+<body>
+  <div id="app">
+    <section class="screen active" id="hub">
+      <header class="hub-head">
+        <div class="hub-logo" aria-hidden="true"><i style="background:#f4a259"></i><i style="background:#7fd1f7"></i><i style="background:#ffd166"></i><i style="background:#3ccf6e"></i></div>
+        <h1>Giải Lao</h1>
+        <p class="tagline" id="greet">Năm phút cho não, thay vì năm phút lướt mạng.</p>
+      </header>
+
+      <div class="today">
+        <div class="today-head">
+          <h2>Hôm nay</h2>
+          <span class="streak" id="streak"></span>
+        </div>
+        <div class="today-list" id="todayList"></div>
+        <p class="today-foot" id="todayFoot"></p>
+      </div>
+
+      <h2 class="section-title">Chọn game</h2>
+      <div class="game-list" id="gameList"></div>
+
+      <div class="stats" id="stats"></div>
+      <p class="foot">Không quảng cáo · Không đếm ngược · Chơi được offline.<br>Mẹo: thêm trang này vào màn hình chính để mở như một app.</p>
+    </section>
+  </div>
+  <script src="shared/core.js"></script>
+  <script src="hub.js"></script>
+</body>
+</html>
